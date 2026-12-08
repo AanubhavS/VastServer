@@ -1,0 +1,451 @@
+﻿@{
+	ViewData["Title"] = "Stream";
+	Layout = "~/Views/Shared/_LayoutStream.cshtml";
+}
+@section Scripts {
+	<script>
+		// If you need to collect selected options or perform any action
+		document.getElementById('filterDropdown').addEventListener('click', function () {
+			var selectedOptions = [];
+			document.querySelectorAll('.dropdown-item input:checked').forEach(function (checkbox) {
+				selectedOptions.push(checkbox.value);
+			});
+			console.log('Selected options:', selectedOptions);  // You can use this to process the selected values
+		});
+
+
+		var ctx = document.getElementById('lineChart1').getContext('2d');
+		var myLineChart = new Chart(ctx, {
+			type: 'line',
+			data: {
+				labels: ['13-Nov-24', '14-Nov-24', '15-Nov-24', '16-Nov-24', '17-Nov-24', '18-Nov-24', '19-Nov-24'],
+				datasets: [{
+					label: 'Listeners',  // Dataset label (will appear in the legend)
+					data: [65, 59, 14, 81, 56, 55, 40],
+					fill: false,
+					borderColor: 'rgba(75, 192, 192, 1)',
+					tension: 0
+				}]
+			},
+			options: {
+				responsive: true,
+				devicePixelRatio: 5,  // High DPI support
+				scales: {
+					xAxes: [{
+						scaleLabel: {
+							display: true,
+							labelString: 'Time by Date'  // X-axis label
+						}
+					}],
+					yAxes: [{
+						ticks: {
+							beginAtZero: true
+						},
+						scaleLabel: {
+							display: true,
+							labelString: 'Number of Listeners'  // Y-axis label
+						}
+					}]
+				}
+			}
+		});
+
+	</script>
+}
+<style>
+	.grid-margin, .purchase-popup {
+		margin-bottom: 0.875rem !important;
+		margin-top: 0.875rem !important;
+	}
+
+	#lineChart1 {
+		height: 350px !important; /* Ensure the chart height is appropriate */
+		width: 100% !important; /* Ensure the chart fills the available width */
+	}
+
+	.card .card-title {
+		font-size: 1rem !important;
+		font-weight: 400 !important;
+	}
+
+
+	.fixed-header-table {
+		max-height: calc(100vh - 30px);
+		overflow-y: auto;
+		padding-bottom: 20px;
+	}
+
+	.borderDiv {
+		border: 1px solid #bec9d9;
+		border-radius: 10px;
+	}
+</style>
+
+<div class="row mx-2" style="background-color: #e8eff9;">
+	<div class="col-sm-6  mt-2">
+		<h3 class="mb-0 font-weight-bold">Analytics</h3>
+	</div>
+	<div class="col-sm-6 mt-2">
+		<div class="d-flex align-items-center justify-content-md-end">
+			<div class="mb-3 mb-xl-0 pr-1">
+				<div class="dropdown">
+					<button class="btn bg-white btn-sm dropdown-toggle btn-icon-text border mr-2" type="button" id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						<i class="typcn typcn-calendar-outline mr-2"></i>Last 7 days
+					</button>
+					<div class="dropdown-menu" aria-labelledby="dropdownMenuSizeButton3" data-x-placement="top-start">
+						<a class="dropdown-header">Last 14 days</a>
+						<a class="dropdown-item" href="#">Last 30 days</a>
+						<a class="dropdown-item" href="#">This Month</a>
+						<a class="dropdown-item" href="#">Last Month</a>
+						<a class="dropdown-item" href="#">Custom</a>
+						<a class="dropdown-item" href="#">Today</a>
+						<a class="dropdown-item" href="#">Yesterday</a>
+					</div>
+				</div>
+			</div>
+			<div class="pr-1 mb-3 mr-2 mb-xl-0">
+				<button type="button" class="btn btn-sm bg-white btn-icon-text border"><i class="typcn typcn-arrow-forward-outline mr-2"></i>Export</button>
+			</div>
+		</div>
+	</div>
+	<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+
+		<div class="form-group d-flex align-items-center">
+			<label for="filterDropdown" class="pt-2 mx-1">Filter</label>
+			<div class="dropdown">
+				<button class="btn btn-sm bg-white btn-icon-text border dropdown-toggle" type="button" id="filterDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+					Select Station/Group
+				</button>
+				<div class="dropdown-menu" aria-labelledby="filterDropdown">
+					<div class="dropdown-item">
+						<input type="checkbox" id="Trends" value="Trends">
+						<label for="Trends">Trends</label>
+					</div>
+					<div class="dropdown-item">
+						<input type="checkbox" id="Session" value="Session">
+						<label for="Session">Session</label>
+					</div>
+					<div class="dropdown-item">
+						<input type="checkbox" id="Tracks" value="Tracks">
+						<label for="Tracks">Tracks</label>
+					</div>
+					<div class="dropdown-item">
+						<input type="checkbox" id="group3" value="group3">
+						<label for="group3">By Station or Group</label>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row mx-2 mt-2" style="background-color: #e8eff9;">
+
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Active Sessions</h2>
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">27</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Session</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">22</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Total Listening Hours</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">77</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row mx-2 mt-2" style="background-color: #e8eff9;">
+
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Bounce Rate</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">65</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Average Time Spent Listening</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">19</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Top Total Listening Hours</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">43</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row mx-2 mt-2" style="background-color: #e8eff9;">
+	<div class="content-wrapper">
+		<div class="row">
+			<div class="col-lg-12 grid-margin stretch-card">
+				<div class="card">
+					<div class="card-body">
+						<div class="d-flex flex-wrap justify-content-center">
+							<h4 class="card-title mx-2 mt-1">Past Listeners</h4>
+						</div>
+						<canvas id="lineChart1"></canvas>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="row mx-2 mt-2" style="background-color: #e8eff9;">
+
+	<div class="col-xl-3 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Session By Station</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">155</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Session By Platform</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">212</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Session By Device</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">177</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-3 d-flex grid-margin stretch-card">
+		<div class="card mx-2 borderDiv" style="">
+			<div class="card-body">
+				<div class="d-flex flex-wrap justify-content-center">
+					<h2 class="card-title mt-2">Session By Country</h2>
+
+				</div>
+				<div class="row text-center">
+					<div class="col-12">
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">212</span></div> <!-- Example Count -->
+							</div>
+
+							@* <div class="col-sm-4">
+							<div class="font-weight-bold">Inactive Channels</div>
+							<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+							</div> *@
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	@* <div class="col-xl-6 d-flex grid-margin stretch-card">
+	<div class="card mx-2 borderDiv" style="width: 100%; display: flex;">
+	<div class="card-body d-flex p-0" style="">
+	<!-- Session By Device -->
+	<div class="flex-fill d-flex flex-column  mr-n3" style="flex: 1;">
+	<div class="d-flex flex-wrap justify-content-center">
+	<h2 class="card-title mt-2">Session By Device</h2>
+
+	</div>
+	<div class="row text-center">
+	<div class="col-12">
+	<div class="row">
+	<div class="col-sm-12">
+	<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">777</span></div> <!-- Example Count -->
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+
+	<!-- Vertical Divider -->
+	<div style="border-left: 2px solid #ccc; height: 100%; margin: 0 15px;"></div>
+
+	<!-- Session By Country -->
+	<div class="flex-fill d-flex flex-column ml-n3" style="flex: 1;">
+	<div class="d-flex flex-wrap justify-content-center">
+	<h2 class="card-title mt-2 ml-n5">Session By Country</h2>
+
+	</div>
+	<div class="row text-center">
+	<div class="col-12">
+	<div class="row">
+	<div class="col-sm-12">
+	<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">123</span></div> <!-- Example Count -->
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+	</div>
+	</div> *@
+
+
+</div>

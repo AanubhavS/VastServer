@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "RequestedSongs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script src="~/assets/js/pages/RequestedSongs.js"></script>
+}
+
+<style>
+    .loginError {
+        color: red;
+        font-size: 13px;
+    }
+
+    .memb-dir-check .row p {
+        word-break: break-all;
+    }
+
+    .d-flex p {
+        word-break: break-all;
+    }
+
+    .bg-blue {
+        background: #5c8097;
+    }
+
+    .bg-black {
+        background: #132233 !important;
+    }
+
+    .fa-pencil-alt {
+        cursor: pointer;
+    }
+
+    .error {
+        border-color: red;
+    }
+
+    .LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+        display: none;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    .align-c {
+        align-items: center;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+            .align-c .form-control.btn-primary {
+                height: 47px;
+                background-color: #f2125E;
+                margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+            }
+
+    .main-content {
+        padding: 15px 0;
+    }
+
+    .prev-dir {
+        flex: 0 0 18%;
+    }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+</style>
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title text-center" style="background: #132233 !important; color:white !important; padding:0.5rem !important;">
+                Requested Songs
+            </h2>
+
+            <div class="row form-group d-inline-grid mb-2 align-c">
+                <div class="dropdown col-12 col-lg-2 col-xl-2">
+                    @* <button class="form-control btn btn-primary mx-1" type="button" id="btnAddChannel">Add Channel</button> *@
+                </div>
+                <div class="dropdown col-12 col-lg-3 col-xl-3 ml-auto">
+                    <div class="position-relative mx-1">
+                        <input type="search" id="inpSearch" name="gsearch" class="form-control pr-4" placeholder="Search..." style="padding: 22px 22px; filter: drop-shadow(7px 5px 3px #706e6e63); border: 1px solid #706e6e17 !important;">
+                        <span id="spnSearch" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                            <i class="typcn typcn-zoom"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="table-responsive" style="height:70vh !important; overflow-y: auto;">
+                <table class="table table-striped" id="userTable">
+                    <thead style="position: sticky; top: 0; z-index: 1; background-color: #ffffff;">
+                        <tr>
+                            <th width="10%">Sr. No</th>
+                            <th width="30%">Requested Song</th>
+                            <th width="35%">Channel Name</th>
+                            <th width="25%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="channel-table-body">
+                    </tbody>
+                </table>
+                <!-- This will show if there are no requested songs -->
+                <div class="no-songs-message text-center" style="padding-top: 10%;"><h3>No requested songs available</h3></div>
+            </div>
+        </div>
+    </div>
+</div>

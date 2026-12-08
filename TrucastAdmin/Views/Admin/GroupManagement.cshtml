@@ -1,0 +1,829 @@
+﻿@{
+	ViewData["Title"] = "Group Management";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/assets/css/groupmanagement.css" rel="stylesheet" />
+<div class="col-lg-12 grid-margin stretch-card">
+
+	<div class="card">
+		<div class="card-body">
+
+			<h2 class="card-title text-center" style="background: #132233 !important; color:white !important; padding:0.5rem !important;">
+				Group Management System
+			</h2>
+
+
+			<div class="content">
+				<!-- Form Section -->
+				<div class="form-section">
+					<h2 id="formTitle">Create New Group</h2>
+
+					<div id="message" class="message"></div>
+
+					<form id="groupForm">
+						<input type="hidden" id="groupId" value="">
+						<input type="hidden" id="userId" value="user123">
+
+						<div class="form-group">
+							<label for="groupName">Group Name *</label>
+							<input type="text" id="groupName" placeholder="Enter group name" required>
+						</div>
+
+						<div class="form-group">
+							<label for="groupDescription">Description</label>
+							<textarea id="groupDescription" placeholder="Enter group description"></textarea>
+						</div>
+
+						<div class="form-group">
+							<label for="groupIcon">Upload Icon</label>
+							<div class="upload-group">
+								<input type="text" id="iconDisplay" placeholder="No file chosen" readonly>
+								<input type="file" id="groupIcon" accept="image/*">
+								<button type="button" class="upload-btn" onclick="document.getElementById('groupIcon').click()">Upload</button>
+								<div class="preview-icon" id="iconPreview"></div>
+							</div>
+						</div>
+
+						<div class="button-group">
+							<button type="submit" class="btn btn-submit" id="submitBtn">Create Group</button>
+							<button type="button" class="btn btn-cancel" id="cancelBtn">Cancel</button>
+						</div>
+					</form>
+				</div>
+
+				<!-- Groups List Section -->
+				<div class="groups-list">
+					<h2>All Groups</h2>
+					<div class="loading" id="loading">Loading groups...</div>
+					<div id="groupsList"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<!-- Assign Channel Modal -->
+<div id="assignChannelModal" class="modal-overlay">
+	<div class="modal-box">
+
+		<!-- Close X -->
+		<span class="modal-close-x" onclick="closeAssignChannelPopup()">×</span>
+
+		<h3>Assign Channels to: <span id="popupGroupName"></span></h3>
+
+		<input type="hidden" id="popupGroupId">
+
+		<label>Select Channel:</label>
+		<div class="row">
+			<div class="col-10 pr-1">
+				<select id="channelDropdown" class="form-control">
+					<option value="">-- Select Channel --</option>
+				</select>
+			</div>
+			<div class="col-2 pl-0">
+				<button id="addChannelBtn" class="btn-edit btn-primary">Add Channel</button>
+			</div>
+		</div>
+
+		<h4>Assigned Channels</h4>
+		<div class="table-container">
+			<table class="channel-table">
+				<thead>
+					<tr>
+						<th>Channel Name</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody id="assignedChannelsTable"></tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+
+<script>
+
+
+
+
+
+	$(document).ready(function () {
+		var userId = localStorage.getItem("UserId");
+		let connection = getAPIConnection();
+		let jwtToken = localStorage.getItem("jwtToken");
+
+		const API_BASE_URL = connection + "api/group";
+
+		let currentIcon = null;
+		let isEditMode = false;
+
+		// Load first
+		loadGroups();
+		loadChannelsDropdown();
+		// Bind events
+		$("#groupForm").on("submit", handleSubmit);
+		$("#cancelBtn").on("click", resetForm);
+		$("#groupIcon").on("change", handleIconUpload);
+
+
+		// -----------------------------------------------------
+		// ICON UPLOAD
+		// -----------------------------------------------------
+		function handleIconUpload(e) {
+			const file = e.target.files[0];
+			if (file) {
+				$("#iconDisplay").val(file.name);
+
+				const reader = new FileReader();
+				reader.onload = function (event) {
+					currentIcon = event.target.result;
+					$("#iconPreview").html(`<img src="${currentIcon}" alt="Icon">`);
+				};
+				reader.readAsDataURL(file);
+			}
+		}
+
+
+		// -----------------------------------------------------
+		// GET ALL GROUPS
+		// -----------------------------------------------------
+		function loadGroups() {
+			showLoading(true);
+
+			$.ajax({
+				url: API_BASE_URL + "/GetAllGroups",
+				method: "GET",
+				headers: {
+					"Authorization": "Bearer " + jwtToken
+				},
+				success: function (result) {
+
+					const groups = result.Details;
+
+					if (result.StatusCode === 200 && groups && groups.length > 0) {
+						displayGroups(groups);
+					} else {
+						displayEmptyState();
+					}
+				},
+				error: function () {
+					showMessage("Failed to load groups", "error");
+					displayEmptyState();
+				},
+				complete: function () {
+					showLoading(false);
+				}
+			});
+		}
+
+
+		// -----------------------------------------------------
+		// DISPLAY GROUPS
+		// -----------------------------------------------------
+
+			function displayGroups(groups) {
+		const container = $("#groupsList");
+
+		const html = groups.map(group => `
+			<div class="group-card">
+				<div class="group-card-header">
+					<div class="group-info">
+						<div class="group-name">${escapeHtml(group.Name)}</div>
+						<div class="group-description">${escapeHtml(group.Description || "No description")}</div>
+					</div>
+					${group.Icon ? `<div class="group-icon"><img src="${group.Icon}" alt=""></div>` : ""}
+				</div>
+
+				<div class="group-meta">
+					<div class="group-date">Created: ${formatDate(group.CreatedAt)}</div>
+					<div class="group-actions">
+						<button class="btn-edit" onclick="editGroup(${group.Id})">Edit</button>
+						<button class="btn-delete" onclick="deleteGroup(${group.Id})">Delete</button>
+						<button class="btn-assign" onclick="openAssignChannelPopup(${group.Id}, '${escapeHtml(group.Name)}')">Assign Channels</button>
+					</div>
+				</div>
+			</div>
+		`).join("");
+
+		container.html(html);
+	}
+		// Dummy channel list (replace with API in future)
+	var channelsList = [];
+
+	let assignedChannels = []; // Stores channels selected for current group
+
+	// OPEN POPUP
+	window.openAssignChannelPopup = function (groupId, groupName) {
+
+		$("#popupGroupId").val(groupId);
+		$("#popupGroupName").text(groupName);
+
+		// clear table
+		assignedChannels = [];
+		loadGroupChannels(groupId); // <-- Load assigned channels from DB
+		updateAssignedChannelTable();
+
+		 $("#assignChannelModal")
+		.addClass("show")  // enables flex
+		.fadeIn(200);      // animation
+	};
+
+
+	// ADD CHANNEL
+	$("#addChannelBtn").on("click", function () {
+		const channelId = $("#channelDropdown").val();
+
+		if (!channelId) {
+				Swal.fire({
+		icon: 'warning',
+		title: 'Attention!',
+		text: 'Please select a channel',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+			return;
+		}
+
+		const channel = channelsList.find(x => x.id == channelId);
+
+		// prevent duplicates
+		if (assignedChannels.some(x => x.id == channel.id)) {
+				Swal.fire({
+		icon: 'warning',
+		title: 'Already Assigned',
+		text: 'Channel already assigned.',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+			return;
+		}
+
+
+
+		assignedChannels.push(channel);
+		saveAssignedChannels()
+		setTimeout(()=>{
+
+		updateAssignedChannelTable();
+		},500)
+	});
+
+	// UPDATE TABLE
+		   function updateAssignedChannelTable() {
+
+		let rows = "";
+
+		assignedChannels.forEach(ch => {
+
+			// Normalize property name
+			const isStartup = ch.IsStartup == true || ch.isStartup == true;
+
+			if (isStartup) {
+
+				rows += `
+					<tr data-id="${ch.id}" class="startup-row">
+						<td>
+							${ch.name}
+							<span class="startup-badge">Startup</span>
+						</td>
+						<td>
+
+						</td>
+					</tr>
+				`;
+
+			} else {
+
+				rows += `
+					<tr data-id="${ch.id}">
+						<td>${ch.name}</td>
+						<td>
+							<div class="action-buttons">
+								<button class="btn-startup btn-edit" data-id="${ch.id}" data-action="startup">Set Startup</button>
+								<button class="btn-remove btn-delete" data-id="${ch.id}" data-action="remove">Remove</button>
+							</div>
+						</td>
+					</tr>
+				`;
+			}
+
+		});
+
+		$("#assignedChannelsTable").html(rows);
+	}
+
+	 $(document).on("click", ".action-buttons button", function () {
+
+		let channelId = $(this).data("id");
+		let action = $(this).data("action");
+
+		if (action === "startup") {
+			setStartupChannel(channelId);
+		}
+
+		if (action === "remove") {
+				Swal.fire({
+		title: 'Are you sure?',
+		text: 'you want to remove this channel!',
+		icon: 'warning',
+		showCancelButton: true,
+		confirmButtonColor: '#d33',
+		cancelButtonColor: '#3085d6',
+		confirmButtonText: 'Yes, remove it',
+		cancelButtonText: 'Cancel'
+	}).then((result) => {
+		if (!result.isConfirmed) {
+			return; // same as confirm() false
+		}
+		removeAssignedChannel(channelId);
+	});
+
+		}
+	});
+		function removeAssignedChannel(channelId) {
+
+		let groupId = $("#popupGroupId").val();
+
+		let payload = {
+			GroupId: parseInt(groupId),
+			ChannelId: parseInt(channelId)
+		};
+
+		$.ajax({
+			url: API_BASE_URL + "/RemoveChannelFromGroup",
+			method: "POST",
+			contentType: "application/json",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			data: JSON.stringify(payload),
+			success: function (res) {
+
+				if (res.StatusCode === 200) {
+
+					// Remove from UI array
+					assignedChannels = assignedChannels.filter(ch => ch.id != channelId);
+
+					updateAssignedChannelTable();
+
+					// Reload from DB to refresh startup logic
+					loadGroupChannels(groupId);
+						Swal.fire({
+		icon: 'success',
+		title: 'Success!',
+		text: 'Channel removed successfully.',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+					//showMessage("Channel removed successfully", "success");
+				} else {
+						Swal.fire({
+		icon: 'error',
+		title: 'Error!',
+		text: res.Message,
+		confirmButtonColor: '#d33',
+		confirmButtonText: 'OK'
+	});
+				}
+			},
+			error: function () {
+					Swal.fire({
+		icon: 'error',
+		title: 'Error!',
+		text: 'Error removing channel.',
+		confirmButtonColor: '#d33',
+		confirmButtonText: 'OK'
+	});
+			}
+		});
+	}
+
+
+		function loadChannelsDropdown() {
+
+		$("#channelDropdown").html(`<option value="">-- Select Channel --</option>`);
+
+		$.ajax({
+			url: API_BASE_URL.replace("group", "") + "RadioDashboard/GetChannelList",
+			method: "GET",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			success: function (res) {
+
+				let channels = res.Details;
+
+				if (res.StatusCode === 200 && channels.length > 0) {
+					// Save full list into global array
+				channelsList = channels.map(ch => ({
+					id: ch.ID,
+					name: ch.ChannelName
+				}));
+					channels.forEach(ch => {
+						$("#channelDropdown").append(
+							`<option value="${ch.ID}">${ch.ChannelName}</option>`
+						);
+					});
+				}
+			},
+			error: function () {
+					Swal.fire({
+		icon: 'error',
+		title: 'Failed!',
+		text: 'Failed to load channels.',
+		confirmButtonColor: '#d33',
+		confirmButtonText: 'OK'
+	});
+			}
+		});
+	}
+
+		function loadGroupChannels(groupId) {
+
+		$.ajax({
+			url: API_BASE_URL + "/GetGroupChannels/" + groupId,
+			method: "GET",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			success: function (res) {
+
+				if (res.StatusCode === 200 && res.Details && res.Details.channels) {
+
+					// Fill assignedChannels with DB channels
+					assignedChannels = res.Details.channels.map(ch => {
+						return {
+							id: ch.ChannelId,
+							name: ch.ChannelName,
+							isStartup: ch.IsStartup
+						};
+					});
+
+					updateAssignedChannelTable();
+				}
+			}
+		});
+	}
+		function saveAssignedChannels() {
+
+		let groupId = $("#popupGroupId").val();
+
+		if (assignedChannels.length === 0) {
+				Swal.fire({
+		icon: 'warning',
+		title: 'Required!',
+		text: 'Please assign at least one channel.',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+			return;
+		}
+
+		let payload = {
+			GroupId: parseInt(groupId),
+			Channels: assignedChannels.map(ch => ({ ChannelId: ch.id }))
+		};
+
+		$.ajax({
+			url: API_BASE_URL + "/AddChannelsToGroup",
+			method: "POST",
+			contentType: "application/json",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			data: JSON.stringify(payload),
+			success: function (res) {
+				if (res.StatusCode === 200) {
+						Swal.fire({
+		icon: 'success',
+		title: 'Success!',
+		text: 'Channel added successfully.',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+					assignedChannels = [];
+		loadGroupChannels(groupId); // <-- Load assigned channels from DB
+		updateAssignedChannelTable();
+				} else {
+						Swal.fire({
+		icon: 'error',
+		title: 'Error!',
+		text: res.Message,
+		confirmButtonColor: '#d33',
+		confirmButtonText: 'OK'
+	});
+				}
+			}
+		});
+	}
+		function setStartupChannel(channelId) {
+
+		let groupId = $("#popupGroupId").val();
+
+		let payload = {
+			GroupId: parseInt(groupId),
+			ChannelId: channelId
+		};
+
+		$.ajax({
+			url: API_BASE_URL + "/SetStartupChannel",
+			method: "POST",
+			contentType: "application/json",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			data: JSON.stringify(payload),
+			success: function (res) {
+				if (res.StatusCode === 200) {
+						Swal.fire({
+		icon: 'success',
+		title: 'Success!',
+		text: 'Startup channel updated.',
+		confirmButtonColor: '#3085d6',
+		confirmButtonText: 'OK'
+	});
+
+					// reload assigned channels
+					loadGroupChannels(groupId);
+				}
+			}
+		});
+	}
+
+
+
+		// -----------------------------------------------------
+		// EMPTY STATE
+		// -----------------------------------------------------
+		function displayEmptyState() {
+			$("#groupsList").html(`
+				<div class="empty-state">
+					<h3>No groups found</h3>
+					<p>Create your first group to get started</p>
+				</div>
+			`);
+		}
+
+
+		// -----------------------------------------------------
+		// SUBMIT FORM
+		// -----------------------------------------------------
+		function handleSubmit(e) {
+			e.preventDefault();
+
+		   // const userId = $("#userId").val();
+			const groupId = $("#groupId").val();
+			const name = $("#groupName").val().trim();
+			const description = $("#groupDescription").val().trim();
+
+			if (!name) {
+				showMessage("Group name is required", "error");
+				return;
+			}
+
+
+	// 🔥 MAX LENGTH VALIDATION (200 characters)
+	if (name.length > 200) {
+		showMessage("Group name cannot exceed 200 characters", "error");
+		return;
+	}
+			const payload = {
+				Id: groupId ? parseInt(groupId) : 0,
+				Name: name,
+				Description: description || null,
+				Icon: currentIcon,
+				UserId: userId
+			};
+
+			if (isEditMode) updateGroup(payload);
+			else createGroup(payload);
+		}
+
+
+		// -----------------------------------------------------
+		// CREATE GROUP
+		// -----------------------------------------------------
+			function createGroup() {
+		let formData = new FormData();
+
+		formData.append("Name", $("#groupName").val());
+		formData.append("Description", $("#groupDescription").val());
+		formData.append("UserId", userId);
+
+		let file = $("#groupIcon")[0].files[0];
+		if (file) formData.append("iconFile", file);
+
+		$.ajax({
+			url: API_BASE_URL + "/CreateGroup",
+			method: "POST",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			processData: false,
+			contentType: false,
+			data: formData,
+			success: function (result) {
+				if (result.StatusCode === 200) {
+					showMessage("Group created successfully", "success");
+					resetForm();
+					loadGroups();
+				} else {
+					showMessage(result.Message, "error");
+				}
+			},
+			error: function (xhr) {
+		let msg = "Something went wrong";
+
+		if (xhr.responseJSON && xhr.responseJSON.Message)
+			msg = xhr.responseJSON.Message;
+
+		showMessage(msg, "error");
+	}
+		});
+	}
+
+
+
+		// -----------------------------------------------------
+		// UPDATE GROUP
+		// -----------------------------------------------------
+		   function updateGroup() {
+
+		let formData = new FormData();
+
+		formData.append("Id", $("#groupId").val());
+		formData.append("Name", $("#groupName").val());
+		formData.append("Description", $("#groupDescription").val());
+		formData.append("UserId", userId);
+
+		let file = $("#groupIcon")[0].files[0];
+		if (file) formData.append("iconFile", file);
+
+		$.ajax({
+			url: API_BASE_URL + "/UpdateGroup",
+			method: "POST",
+			headers: { "Authorization": "Bearer " + jwtToken },
+			processData: false,
+			contentType: false,
+			data: formData,
+			success: function (result) {
+				if (result.StatusCode === 200) {
+					showMessage("Group updated successfully", "success");
+					resetForm();
+					loadGroups();
+				} else {
+					showMessage(result.Message, "error");
+				}
+			},
+			error: function (xhr) {
+		let msg = "Something went wrong";
+
+		if (xhr.responseJSON && xhr.responseJSON.Message)
+			msg = xhr.responseJSON.Message;
+
+		showMessage(msg, "error");
+	}
+		});
+	}
+
+
+		// -----------------------------------------------------
+		// GET GROUP BY ID (EDIT)
+		// -----------------------------------------------------
+		window.editGroup = function (id) {
+			$.ajax({
+				url: API_BASE_URL + "/" + id,
+				method: "GET",
+				headers: { "Authorization": "Bearer " + jwtToken },
+				success: function (result) {
+
+					const group = result.Details;
+
+					if (result.StatusCode === 200 && group) {
+
+						isEditMode = true;
+
+						$("#formTitle").text("Edit Group");
+						$("#submitBtn").text("Update Group");
+
+						$("#groupId").val(group.Id);
+						$("#groupName").val(group.Name);
+						$("#groupDescription").val(group.Description || "");
+
+						if (group.Icon) {
+							currentIcon = group.Icon;
+							$("#iconDisplay").val("Current icon");
+							$("#iconPreview").html(`<img src="${group.Icon}" alt="">`);
+						}
+
+						$("html, body").animate({
+							scrollTop: $("#groupForm").offset().top
+						}, 600);
+					} else {
+						showMessage(result.Message, "error");
+					}
+				},
+				error: function () {
+					showMessage("Failed to load group details", "error");
+				}
+			});
+		};
+
+
+		// -----------------------------------------------------
+		// DELETE GROUP
+		// -----------------------------------------------------
+		window.deleteGroup = function (id) {
+
+				Swal.fire({
+		title: 'Are you sure?',
+		text: 'you want to delete this group!',
+		icon: 'warning',
+		showCancelButton: true,
+		confirmButtonColor: '#d33',
+		cancelButtonColor: '#3085d6',
+		confirmButtonText: 'Yes, delete it',
+		cancelButtonText: 'Cancel'
+	}).then((result) => {
+		if (!result.isConfirmed) {
+			return; // same as confirm() false
+		}
+
+		//const userId = $("#userId").val();
+
+			$.ajax({
+				url: API_BASE_URL + "/DeleteGroup",
+				method: "POST",
+				contentType: "application/json",
+				headers: { "Authorization": "Bearer " + jwtToken },
+				data: JSON.stringify({ Id: id, UserId: userId }),
+				success: function (result) {
+					if (result.StatusCode === 200) {
+						showMessage("Group deleted successfully", "success");
+						resetForm();
+						loadGroups();
+					} else {
+						showMessage(result.Message, "error");
+					}
+				},
+				error: function () {
+					showMessage("Error deleting group", "error");
+				}
+			});
+	});
+		};
+
+
+		// -----------------------------------------------------
+		// RESET FORM
+		// -----------------------------------------------------
+		function resetForm() {
+
+			isEditMode = false;
+
+			$("#formTitle").text("Create New Group");
+			$("#submitBtn").text("Create Group");
+
+			$("#groupForm")[0].reset();
+			$("#groupId").val("");
+			$("#iconDisplay").val("");
+			$("#iconPreview").html("");
+
+			currentIcon = null;
+
+			//hideMessage();
+		}
+
+
+		// -----------------------------------------------------
+		// UTILITIES
+		// -----------------------------------------------------
+		function showMessage(text, type) {
+			$("#message")
+				.text(text)
+				.removeClass()
+				.addClass("message " + type + " show");
+
+			setTimeout(hideMessage, 4000);
+		}
+
+		function hideMessage() {
+			$("#message").removeClass().addClass("message");
+		}
+
+		function showLoading(show) {
+			$("#loading").toggleClass("show", show);
+		}
+
+		function escapeHtml(text) {
+			return $("<div>").text(text).html();
+		}
+
+		function formatDate(dateString) {
+			const date = new Date(dateString);
+			return date.toLocaleDateString("en-US", {
+				year: "numeric",
+				month: "short",
+				day: "numeric"
+			});
+		}
+
+	});
+
+		function closeAssignChannelPopup() {
+		$("#assignChannelModal").fadeOut(200, function () {
+			$(this).removeClass("show");
+		});
+	}
+
+</script>
+
+

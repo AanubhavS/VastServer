@@ -1,0 +1,279 @@
+﻿@{
+    ViewData["Title"] = "RequestedSongs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<style>
+    .loginError {
+        color: red;
+        font-size: 13px;
+    }
+
+    .memb-dir-check .row p {
+        word-break: break-all;
+    }
+
+    .d-flex p {
+        word-break: break-all;
+    }
+
+    .bg-blue {
+        background: #5c8097;
+    }
+
+    .bg-black {
+        background: #132233 !important;
+    }
+
+    .fa-pencil-alt {
+        cursor: pointer;
+    }
+
+    .error {
+        border-color: red;
+    }
+
+    .LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+        display: none;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    .align-c {
+        align-items: center;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+            .align-c .form-control.btn-primary {
+                height: 47px;
+                background-color: #f2125E;
+                margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+            }
+
+    .main-content {
+        padding: 15px 0;
+    }
+
+    .prev-dir {
+        flex: 0 0 18%;
+    }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+
+    .requested-date-col {
+        white-space: nowrap;
+        
+    }
+</style>
+
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title text-center" style="background: #132233 !important; color:white !important; padding:0.5rem !important;">
+                Requested Songs
+            </h2>
+
+            <div class="row form-group d-inline-grid mb-2 align-c">
+                <div class="dropdown col-12 col-lg-2 col-xl-2">
+                    @* <button class="form-control btn btn-primary mx-1" type="button" id="btnAddChannel">Add Channel</button> *@
+                </div>
+                <div class="dropdown col-12 col-lg-3 col-xl-3 ml-auto">
+                    <div class="position-relative mx-1">
+                        <input type="search" id="inpSearch" name="gsearch" class="form-control pr-4" placeholder="Search..." style="padding: 22px 22px; filter: drop-shadow(7px 5px 3px #706e6e63); border: 1px solid #706e6e17 !important;">
+                        <span id="spnSearch" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                            <i class="typcn typcn-zoom"></i>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="table-responsive" style="height:70vh !important; overflow-y: auto;">
+                <table class="table table-striped" id="userTable">
+                    <thead style="position: sticky; top: 0; z-index: 1; background-color: #ffffff;">
+                        <tr>
+                            <th>Sr.No</th>
+                            <th width="20%">Requested Song</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Channel Name</th>
+                            <th class="requested-date-col">Requested Date</th>
+                            <th width="25%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="channel-table-body">
+                    </tbody>
+                </table>
+                <!-- This will show if there are no requested songs -->
+                <div class="no-songs-message text-center" style="padding-top: 10%;"><h3>No requested songs available</h3></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+            $(document).ready(function () {
+        let connection = getAPIConnection();
+        let jwtToken = localStorage.getItem('jwtToken');
+
+        if (!jwtToken) {
+            alert('JWT token not found.');
+            return;
+        }
+
+        var allSongs = [];
+        var pageNumber = 1;
+        var pageSize = 20;
+        var isLoading = false;
+        var totalPages = 1;
+        var searchText = "";
+
+        // Fetch songs from API
+        function fetchRequestedSongs() {
+            if (isLoading || pageNumber > totalPages) return;
+
+            isLoading = true;
+
+            $.ajax({
+                url: connection + `api/ChannelDetails/GetRequestedSongsList?pageNumber=${pageNumber}&pageSize=${pageSize}&search=${searchText}`,
+                type: 'POST',
+                headers: { 'Authorization': 'Bearer ' + jwtToken },
+                contentType: 'application/json',
+                success: function (response) {
+
+                    totalPages = response.Pagination.TotalPages;
+
+                    if (response.Details.length === 0 && pageNumber === 1) {
+                        displayNoSongsMessage();
+                    } else {
+                        hideNoSongsMessage();
+                        appendRequestedSongs(response.Details);
+                    }
+
+                    pageNumber++;
+                    var role = response.Role;
+                    if (role == "StreamKastUser") {
+                        localStorage.setItem("UserRole", "StreamKastUser");
+                        var userName = response.UserName;
+                        $(".nav-item.classmenu").not(".active").not("#NavChannelList").not("#NavRequestedSongsList").hide();
+                        $("#NavUpDash").addClass("d-none");
+                        $("#NavChannelList").addClass("d-none");
+                        $("#NavUserMngt").addClass("d-none");
+                        $("#profileDropdown").css("pointer-events", "none");
+                        $(".brand-logo").css("pointer-events", "none");
+                        $('#btnAddChannel').addClass('d-none');
+                        $('#imgProfile').addClass('d-none');
+                        $('#layoutUserName').text(userName);
+                        $('#paraUserName').text(userName);
+                        localStorage.setItem("Name", userName);
+                        $("#NavRequestedSongsList a")
+                            .attr("href", "/Admin/RequestedSongsList?token=" + jwtToken);
+                        $("#NavChannelList a")
+                            .attr("href", "/Admin/ChannelList?token=" + jwtToken);
+
+                    }
+                },
+                complete: function () {
+                    isLoading = false;
+                }
+            });
+        }
+
+        // Append rows
+        function appendRequestedSongs(songs) {
+            var tableBody = $('.channel-table-body');
+
+            songs.forEach(function (song) {
+                var serialNumber = tableBody.children().length + 1;
+
+                var audioPlayer = song.IsAudio ? `
+                    <audio controls style="width:100%; height:40px;">
+                        <source src="${song.AudioUrl}" type="audio/mpeg">
+                    </audio>
+                ` : "";
+
+                var row = `
+                    <tr class="shadow">
+                        <td>${serialNumber}</td>
+                        <td>${song.SongName}</td>
+                        <td>${song.Name ?? ""}</td>
+                        <td>${song.EmailPhone ?? ""}</td>
+                        <td>${song.ChannelName}</td>
+                        <td class="requested-date-col">${song.CreatedAt}</td>
+                        <td>${audioPlayer}</td>
+                    </tr>
+                `;
+
+                tableBody.append(row);
+            });
+        }
+
+        function hideNoSongsMessage() {
+            $('.no-songs-message').hide();
+        }
+
+        function displayNoSongsMessage() {
+            $('.channel-table-body').empty();
+            $('.no-songs-message').show();
+        }
+
+        // Infinite scroll inside .table-responsive
+        $('.table-responsive').on('scroll', function () {
+            let div = $(this);
+
+            // If near bottom, load next page
+            if (div.scrollTop() + div.innerHeight() >= div[0].scrollHeight - 50) {
+                fetchRequestedSongs();
+            }
+        });
+        function debounce(func, delay) {
+           let timer;
+           return function () {
+               clearTimeout(timer);
+               const context = this;
+               const args = arguments;
+               timer = setTimeout(() => func.apply(context, args), delay);
+           };
+       }
+
+        // 🔍 SEARCH – Reset pagination with debounce
+        $("#inpSearch").on("input", debounce(function () {
+            searchText = $(this).val().trim();
+
+            pageNumber = 1;
+            totalPages = 1;
+            isLoading = false;
+
+            $(".channel-table-body").empty();
+
+            fetchRequestedSongs(); // call API AFTER debounce delay
+        }, 400));  // <-- 400ms debounce delay
+
+        // Initial load
+        fetchRequestedSongs();
+    });
+
+
+
+
+</script>

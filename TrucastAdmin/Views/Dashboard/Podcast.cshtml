@@ -1,0 +1,600 @@
+﻿@{
+	ViewData["Title"] = "Podcast";
+	Layout = "~/Views/Shared/_LayoutPodcast.cshtml";
+}
+@section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/progressbar.js@1.1.0/dist/progressbar.min.js"></script>
+	<script>
+		// If you need to collect selected options or perform any action
+		document.getElementById('filterDropdown').addEventListener('click', function () {
+			var selectedOptions = [];
+			document.querySelectorAll('.dropdown-item input:checked').forEach(function (checkbox) {
+				selectedOptions.push(checkbox.value);
+			});
+			console.log('Selected options:', selectedOptions);  // You can use this to process the selected values
+		});
+
+
+		var ctx = document.getElementById('lineChart1').getContext('2d');
+		var myLineChart = new Chart(ctx, {
+			type: 'line',
+			data: {
+				labels: ['13-Nov-24', '14-Nov-24', '15-Nov-24', '16-Nov-24', '17-Nov-24', '18-Nov-24', '19-Nov-24'],
+				datasets: [{
+					label: 'Downloads',  // Dataset label (will appear in the legend)
+					data: [65, 30, 65, 30, 65, 30, 65],
+					fill: false,
+					borderColor: 'rgba(75, 192, 192, 1)',
+					tension: 0
+				}]
+			},
+			options: {
+				responsive: true,
+				devicePixelRatio: 5,  // High DPI support
+				scales: {
+					xAxes: [{
+						scaleLabel: {
+							display: true,
+							labelString: 'Time Frame'  // X-axis label
+						}
+					}],
+					yAxes: [{
+						ticks: {
+							beginAtZero: true
+						},
+						scaleLabel: {
+							display: true,
+							labelString: 'Downloads'  // Y-axis label
+						}
+					}]
+				}
+			}
+		});
+
+
+		$(function () {
+			// Initialize the circular progress bar with id 'circleProgressPie'
+			if ($('#circleProgressPie').length) {
+				var bar = new ProgressBar.Circle('#circleProgressPie', {
+					color: '#001737',
+					strokeWidth: 10,
+					trailWidth: 10,
+					easing: 'easeInOut',
+					duration: 1400,
+					text: {
+						autoStyleContainer: false
+					},
+					from: {
+						color: '#aaa',
+						width: 10
+					},
+					to: {
+						color: '#2617c9',
+						width: 10
+					},
+					step: function (state, circle) {
+						circle.path.setAttribute('stroke', state.color);
+						circle.path.setAttribute('stroke-width', state.width);
+
+						// Set the text inside the circle with percentage value
+						var value = '';
+						if (value === 0) {
+							circle.setText('');
+						} else {
+							circle.setText(value);
+						}
+					}
+				});
+
+				// Set the font style for text inside the circle
+				bar.text.style.fontSize = '1.875rem';
+				bar.text.style.fontWeight = '700';
+
+				// Animate the circle to the desired value (e.g., 75% in this case)
+				bar.animate(0.75); // Number from 0.0 to 1.0
+			}
+
+			if ($('#circleProgressPie1').length) {
+				var bar = new ProgressBar.Circle('#circleProgressPie1', {
+					color: '#001737',
+					strokeWidth: 10,
+					trailWidth: 10,
+					easing: 'easeInOut',
+					duration: 1400,
+					text: {
+						autoStyleContainer: false
+					},
+					from: {
+						color: '#aaa',
+						width: 10
+					},
+					to: {
+						color: '#2617c9',
+						width: 10
+					},
+					step: function (state, circle) {
+						circle.path.setAttribute('stroke', state.color);
+						circle.path.setAttribute('stroke-width', state.width);
+
+						// Set the text inside the circle with percentage value
+						var value = '';
+						if (value === 0) {
+							circle.setText('');
+						} else {
+							circle.setText(value);
+						}
+					}
+				});
+
+				// Set the font style for text inside the circle
+				bar.text.style.fontSize = '1.875rem';
+				bar.text.style.fontWeight = '700';
+
+				// Animate the circle to the desired value (e.g., 75% in this case)
+				bar.animate(0.38); // Number from 0.0 to 1.0
+			}
+			if ($('#circleProgressPie2').length) {
+				var bar = new ProgressBar.Circle('#circleProgressPie2', {
+					color: '#001737',
+					strokeWidth: 10,
+					trailWidth: 10,
+					easing: 'easeInOut',
+					duration: 1400,
+					text: {
+						autoStyleContainer: false
+					},
+					from: {
+						color: '#aaa',
+						width: 10
+					},
+					to: {
+						color: '#2617c9',
+						width: 10
+					},
+					step: function (state, circle) {
+						circle.path.setAttribute('stroke', state.color);
+						circle.path.setAttribute('stroke-width', state.width);
+
+						// Set the text inside the circle with percentage value
+						var value = '';
+						if (value === 0) {
+							circle.setText('');
+						} else {
+							circle.setText(value);
+						}
+					}
+				});
+
+				// Set the font style for text inside the circle
+				bar.text.style.fontSize = '1.875rem';
+				bar.text.style.fontWeight = '700';
+
+				// Animate the circle to the desired value (e.g., 75% in this case)
+				bar.animate(0.65); // Number from 0.0 to 1.0
+			}
+			if ($('#circleProgressPie3').length) {
+				var bar = new ProgressBar.Circle('#circleProgressPie3', {
+					color: '#001737',
+					strokeWidth: 10,
+					trailWidth: 10,
+					easing: 'easeInOut',
+					duration: 1400,
+					text: {
+						autoStyleContainer: false
+					},
+					from: {
+						color: '#aaa',
+						width: 10
+					},
+					to: {
+						color: '#2617c9',
+						width: 10
+					},
+					step: function (state, circle) {
+						circle.path.setAttribute('stroke', state.color);
+						circle.path.setAttribute('stroke-width', state.width);
+
+						// Set the text inside the circle with percentage value
+						var value = '';
+						if (value === 0) {
+							circle.setText('');
+						} else {
+							circle.setText(value);
+						}
+					}
+				});
+
+				// Set the font style for text inside the circle
+				bar.text.style.fontSize = '1.875rem';
+				bar.text.style.fontWeight = '700';
+
+				// Animate the circle to the desired value (e.g., 75% in this case)
+				bar.animate(0.14); // Number from 0.0 to 1.0
+			}
+			if ($('#circleProgressPie4').length) {
+				var bar = new ProgressBar.Circle('#circleProgressPie4', {
+					color: '#001737',
+					strokeWidth: 10,
+					trailWidth: 10,
+					easing: 'easeInOut',
+					duration: 1400,
+					text: {
+						autoStyleContainer: false
+					},
+					from: {
+						color: '#aaa',
+						width: 10
+					},
+					to: {
+						color: '#2617c9',
+						width: 10
+					},
+					step: function (state, circle) {
+						circle.path.setAttribute('stroke', state.color);
+						circle.path.setAttribute('stroke-width', state.width);
+
+						// Set the text inside the circle with percentage value
+						var value = '';
+						if (value === 0) {
+							circle.setText('');
+						} else {
+							circle.setText(value);
+						}
+					}
+				});
+
+				// Set the font style for text inside the circle
+				bar.text.style.fontSize = '1.875rem';
+				bar.text.style.fontWeight = '700';
+
+				// Animate the circle to the desired value (e.g., 75% in this case)
+				bar.animate(0.83); // Number from 0.0 to 1.0
+			}
+		});
+	</script>
+}
+
+<style>
+	.content-wrapper {
+		max-height: max-content !important;
+		padding: 0 !important;
+		width: 98.5% !important;
+	}
+
+	.grid-margin, .purchase-popup {
+		margin-bottom: 0.875rem !important;
+		margin-top: 0.875rem !important;
+	}
+
+	#lineChart1 {
+		height: 350px !important; /* Ensure the chart height is appropriate */
+		width: 100% !important; /* Ensure the chart fills the available width */
+	}
+
+	.card .card-title {
+		font-size: 1rem !important;
+		font-weight: 400 !important;
+	}
+
+
+	.fixed-header-table {
+		max-height: calc(100vh - 30px);
+		overflow-y: auto;
+		padding-bottom: 20px;
+	}
+
+	.borderDiv {
+		border: 1px solid #bec9d9;
+		border-radius: 10px;
+	}
+
+</style>
+
+
+<div class="content-wrapper mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-sm-6  mt-2">
+			<h3 class="mb-0 font-weight-bold">Analytics</h3>
+		</div>
+		<div class="col-sm-6 mt-2">
+			<div class="d-flex align-items-center justify-content-md-end">
+				<div class="mb-3 mb-xl-0 pr-1">
+					<div class="dropdown">
+						<button class="btn bg-white btn-sm dropdown-toggle btn-icon-text border mr-2" type="button" id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							<i class="typcn typcn-calendar-outline mr-2"></i>Last 7 days
+						</button>
+						<div class="dropdown-menu" aria-labelledby="dropdownMenuSizeButton3" data-x-placement="top-start">
+							<a class="dropdown-header">Last 14 days</a>
+							<a class="dropdown-item" href="#">Last 30 days</a>
+							<a class="dropdown-item" href="#">This Month</a>
+							<a class="dropdown-item" href="#">Last Month</a>
+							<a class="dropdown-item" href="#">Custom</a>
+							<a class="dropdown-item" href="#">Today</a>
+							<a class="dropdown-item" href="#">Yesterday</a>
+						</div>
+					</div>
+				</div>
+				<div class="pr-1 mb-3 mr-2 mb-xl-0">
+					<button type="button" class="btn btn-sm bg-white btn-icon-text border"><i class="typcn typcn-arrow-forward-outline mr-2"></i>Export</button>
+				</div>
+			</div>
+		</div>
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+
+			<div class="form-group d-flex align-items-center">
+				<label for="filterDropdown" class="pt-2 mx-1">Filter</label>
+				<div class="dropdown">
+					<button class="btn btn-sm bg-white btn-icon-text border dropdown-toggle" type="button" id="filterDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						Time Frame
+					</button>
+					<div class="dropdown-menu" aria-labelledby="filterDropdown">
+						<div class="dropdown-item">
+							<input type="checkbox" id="Trends" value="Trends">
+							<label for="Trends">Shows</label>
+						</div>
+						<div class="dropdown-item">
+							<input type="checkbox" id="Session" value="Session">
+							<label for="Session">Episodes</label>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="content-wrapper mt-2 mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2">Downloads</h2>
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">216</span></div> <!-- Example Count -->
+								</div>
+
+								@* <div class="col-sm-4">
+								<div class="font-weight-bold">Inactive Channels</div>
+								<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+								</div> *@
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2">Unique Users</h2>
+
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">63</span></div> <!-- Example Count -->
+								</div>
+
+								@* <div class="col-sm-4">
+								<div class="font-weight-bold">Inactive Channels</div>
+								<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+								</div> *@
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2">Number of Episodes</h2>
+
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">29</span></div> <!-- Example Count -->
+								</div>
+
+								@* <div class="col-sm-4">
+								<div class="font-weight-bold">Inactive Channels</div>
+								<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+								</div> *@
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="content-wrapper mt-2 mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Downloads by Shows</h4>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-lg-6">
+									<div id="circleProgressPie" class="progressbar-js-circle rounded p-3"></div>
+								</div>
+								<div class="col-lg-6">
+									<ul class="session-by-channel-legend">
+										<li>
+											<div>Show 1</div>
+										</li>
+										<li>
+											<div>Show 2</div>
+										</li>
+										<li>
+											<div>Show 3</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Downloads by Episodes</h4>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-lg-6">
+									<div id="circleProgressPie1" class="progressbar-js-circle rounded p-3"></div>
+								</div>
+								<div class="col-lg-6">
+									<ul class="session-by-channel-legend">
+										<li>
+											<div>Episode 1</div>
+										</li>
+										<li>
+											<div>Episode 2</div>
+										</li>
+										<li>
+											<div>Episode 3</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Downloads by Platform</h4>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-lg-6">
+									<div id="circleProgressPie2" class="progressbar-js-circle rounded p-3"></div>
+								</div>
+								<div class="col-lg-6">
+									<ul class="session-by-channel-legend">
+										<li>
+											<div>Platform 1</div>
+										</li>
+										<li>
+											<div>Platform 2</div>
+										</li>
+										<li>
+											<div>Platform 3</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="content-wrapper mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-lg-12 grid-margin stretch-card">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+					<h4 class="card-title mx-2 mt-1 justify-content-center">Downloads over Time</h4>
+					</div>
+					<canvas id="lineChart1"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="content-wrapper mt-2 mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-xl-6 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Downloads by City</h4>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-lg-6">
+									<div id="circleProgressPie3" class="progressbar-js-circle rounded p-3"></div>
+								</div>
+								<div class="col-lg-6">
+									<ul class="session-by-channel-legend">
+										<li>
+											<div>City 1</div>
+										</li>
+										<li>
+											<div>City 2</div>
+										</li>
+										<li>
+											<div>City 3</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-6 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Downloads by Country</h4>
+					</div>
+					<div class="row">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-lg-6">
+									<div id="circleProgressPie4" class="progressbar-js-circle rounded p-3"></div>
+								</div>
+								<div class="col-lg-6">
+									<ul class="session-by-channel-legend">
+										<li>
+											<div>Country 1</div>
+										</li>
+										<li>
+											<div>Country 2</div>
+										</li>
+										<li>
+											<div>Country 3</div>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

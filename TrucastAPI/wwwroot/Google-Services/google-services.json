@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "541863640326",
+    "project_id": "one-tracking-56f8f",
+    "storage_bucket": "one-tracking-56f8f.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:541863640326:android:38560dafa9ea6df746f287",
+        "android_client_info": {
+          "package_name": "com.OneTracking"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7ve_AKN2z22dArzyXFzzrYsYPigUjR4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

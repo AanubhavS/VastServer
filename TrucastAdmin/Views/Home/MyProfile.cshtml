@@ -1,0 +1,191 @@
+﻿@{
+    ViewData["Title"] = "MyProfile";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@section Scripts {
+    <script src="~/assets/js/pages/Profile.init.js"></script>
+}
+<style>
+    .loginError {
+        color: red;
+        font-size: 13px;
+    }
+
+    .memb-dir-check .row p {
+        word-break: break-all;
+    }
+
+    .d-flex p {
+        word-break: break-all;
+    }
+
+    .bg-blue {
+        background: #5c8097;
+    }
+
+    .bg-black {
+        background: #132233 !important;
+    }
+
+    .fa-pencil-alt {
+        cursor: pointer;
+    }
+
+    .error {
+        border-color: red;
+    }
+
+    .LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+        display: none;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    .align-c {
+        align-items: center;
+        border: 1px solid #e5e5e5;
+        padding: 8px 0;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+        .align-c .form-control.btn-primary {
+            height:40px;
+            background-color: #f2125E;
+            margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+        }
+    .main-content {
+        padding: 15px 0;
+    }
+
+    .prev-dir {
+        flex: 0 0 18%;
+    }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+</style>
+<div class="col-lg-12 grid-margin stretch-card">
+<div class="container-fluid">
+    <div class="dashboard-box">
+        <div class="main-heading bg-black">
+            <div class="row">
+                <div class="col-md-12 d-flex justify-content-center" style="background:#132233 !important">
+                    <h2 class="pt-2" style="background:#132233 !important; color:white; font-size:18px !important">Edit Profile</h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="box-space">
+
+            <div class="col-12 px-0 pb-6 d-inline-flex justify-content-between">
+                <div class="col-12 col-md-9 col-12 flex-wrap d-flex">
+                </div>
+                <div class="px-0 d-flex contents-middle ml-9 align-items-center">
+                </div>
+            </div>
+
+
+            <div class="col-md-12">
+
+                <form class="row mx-0" method="POST" enctype="multipart/form-data">
+                    <div class="col-md-12 pt-2 pb-4 px-3 d-inline-flex justify-content-between memb-dir-check">
+
+                        <div class="form-group col-12 px-0 d-inline-grid justify-content-between memb-dir-table">
+                            <div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+                                <label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+                                    Upload Image<span class="text-danger"></span>
+                                </label>
+                                    <input type="file" accept="image/*" name="img[]" class="file-upload-default" id="fileInput" style="display:none;">
+                                <div class="input-group col-xs-8 col-md-8">
+                                        <input type="text" class="form-control file-upload-info shadow" placeholder="Upload Image" id="fileName" disabled>
+                                        <span class="input-group-append shadow">
+                                        <button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="uploadButton">Upload</button>
+                                    </span>
+                                </div>
+                                <div class="input-group col-xs-2 col-md-2">
+                                    <img id="EditProfilePic" style="width:50%; height:20%;" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg"></img>
+                                </div>
+                            </div>
+
+                            
+                            <div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+                                <label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">
+                                    Name<span class="text-danger"></span>
+                                    
+                                </label>
+                                <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <input class="form-control shadow" type="text" placeholder="Name" id="AdminName" name="AdminName" value="">
+                                        <span id="pNameError" class="shadow" style="color:red;"></span>
+                                </div>
+
+
+                            </div>
+                            <div class="row form-group d-inline-grid mb-2 EmailClass align-c">
+                                <label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">
+                                    Email<span class="text-danger"></span>
+                                </label>
+                                <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <input class="form-control shadow" type="email" id="AdminEmail" name="AdminEmail" value="">
+                                        <span id="EmailError" class="shadow" style="color:red;"></span>
+                                </div>
+                            </div>
+                            <div class="row form-group d-inline-grid mb-2 PhoneClass align-c">
+                                <label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">Phone<span class="text-danger"></span></label>
+
+                                        <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <input class="form-control shadow" type="text" id="AdminPhone" name="AdminPhone" value="">
+                                        <span id="PhoneError" class="loginError shadow"></span>
+                                        </div>
+                            </div>
+                            <div class="row form-group d-inline-grid mb-2 MailClass align-c">
+                                <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Address<span class="text-danger"></span></label>
+
+                                <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <input class="form-control shadow" type="text" placeholder="Address" id="AdminAddress" name="AdminAddres" value="PO Box 653">
+                                        </div>
+                                    
+                                
+                            </div>
+                            <div class="row form-group d-inline-grid mb-2 MailClass align-c">
+                                <label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold"></label>
+
+                                <div class="dropdown col-12 col-lg-6 col-xl-6 mb-lg-0 mb-2">
+                                  
+
+                                </div>
+                                <div class="dropdown col-12 col-lg-2 col-xl-2 mb-lg-0 mb-2">
+                                @* <div class="col-2 col-md-3 checkbox-inline" style="margin-left:-2rem !important; margin-right:-1rem !important"> *@
+                                        <button class="form-control btn btn-primary shadow" type="button" id="btnUpdateProfile" style="filter: drop-shadow(7px 5px 3px #f2125e96);">Update</button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8H0ueq3W_FJHrBemj5_0tCwexnIBKWpCDC93jcP7kXlya1sc-jxmnBQTzbPq_3ZpL6GYENvkkMJl0b7Kd_p_sX-XkoJOUM3vOLa1nun5sl6dXNLy4Op3wDRkqTCPLqKvwWW29hItdvm2sRJAsm3n6Vc">
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+</div>

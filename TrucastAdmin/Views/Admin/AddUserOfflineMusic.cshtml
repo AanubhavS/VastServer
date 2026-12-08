@@ -1,0 +1,375 @@
+﻿@{
+    ViewData["Title"] = "AddUserOfflineMusic";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .loginError {
+        color: red;
+        font-size: 13px;
+    }
+
+    .memb-dir-check .row p {
+        word-break: break-all;
+    }
+
+    .d-flex p {
+        word-break: break-all;
+    }
+
+    .bg-blue {
+        background: #5c8097;
+    }
+
+    .bg-black {
+        background: #132233 !important;
+    }
+
+    .fa-pencil-alt {
+        cursor: pointer;
+    }
+
+    .error {
+        border-color: red;
+    }
+
+    .LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+        display: none;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    .align-c {
+        align-items: center;
+        border: 1px solid #e5e5e5;
+        padding: 8px 0;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+            .align-c .form-control.btn-primary {
+                height: 40px;
+                background-color: #f2125E;
+                margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+            }
+
+    .main-content {
+        padding: 15px 0;
+    }
+
+    .prev-dir {
+        flex: 0 0 18%;
+    }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+
+    #loader {
+        background-color: rgba(0, 0, 0, 0.5);
+        width: 100%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10000; /* Ensure it's above all other elements */
+    }
+
+    /* Badge Styling */
+    .badge-success {
+        background-color: #28a745; /* Green */
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .badge-secondary {
+        background-color: #6c757d; /* Gray */
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .loginError {
+        color: red;
+        font-size: 13px;
+    }
+
+    .memb-dir-check .row p {
+        word-break: break-all;
+    }
+
+    .d-flex p {
+        word-break: break-all;
+    }
+
+    .bg-blue {
+        background: #5c8097;
+    }
+
+    .bg-black {
+        background: #132233 !important;
+    }
+
+    .fa-pencil-alt {
+        cursor: pointer;
+    }
+
+    .error {
+        border-color: red;
+    }
+
+    .LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+        display: none;
+    }
+
+    .fw-bold {
+        font-weight: bold;
+    }
+
+    .align-c {
+        align-items: center;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+            .align-c .form-control.btn-primary {
+                height: 47px;
+                background-color: #f2125E;
+                margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+            }
+
+    .main-content {
+        padding: 15px 0;
+    }
+
+    .prev-dir {
+        flex: 0 0 18%;
+    }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+
+    .table th, .table td {
+        padding: 0.15rem 0.9375rem !important;
+        vertical-align: middle;
+        border-top: 1px solid #e8eff9;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        color: #ffffff;
+        border: 0;
+        border-radius: 3px;
+        padding: 6px;
+        font-size: 20px !important;
+        font-family: inherit;
+        line-height: 1;
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+    }
+
+    .select2-selection__choice__remove {
+        order: 1;
+        margin-left: 5px;
+    }
+
+    #toogleChannel, #toogleUser{
+       border-radius:0px !important;
+    }
+</style>
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="container-fluid">
+        <div class="dashboard-box">
+            <div class="main-heading bg-black">
+                <div class="row">
+                    <div class="col-md-12 d-flex justify-content-center" style="background:#132233 !important">
+                        <h2 class="pt-2" style="background:#132233 !important; color:white; font-size:18px !important">User's Offline Music</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box-space">
+             @*    <i class=" typcn typcn-chevron-left" id="backListBtn" style="font-size:30px"></i> *@
+                <div class="col-12 px-0 pb-6 d-inline-flex justify-content-between">
+                    <div class="col-12 col-md-9 col-12 flex-wrap d-flex">
+                    </div>
+                    <div class="px-0 d-flex contents-middle ml-9 align-items-center">
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <form id="AddMusic" class="row mx-0" method="POST" enctype="multipart/form-data">
+                        <div class="col-md-12 pt-2 pb-4 px-3 d-inline-flex justify-content-between memb-dir-check">
+                            <input type="hidden" id="hdUserId">
+                            <div class="form-group col-12 px-0 d-inline-grid justify-content-between memb-dir-table">
+                                <div class="form-group d-flex flex-wrap align-items-center mb-2 DBAClass">
+                                    <a class="btn btn-primary btn-sm" id="toogleChannel">Channels</a>
+                                    <a class="btn btn-light btn-sm" id="toogleUser">Users</a>
+                                </div>
+                                <!-- Select Channel Dropdown -->
+                                <div class="row form-group d-inline-grid mb-2 DBAClass align-c" id="channelList">
+                                    <label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+                                       Channel Name<span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <select id="channelDropdown" class="form-control" multiple="multiple">
+                                            <option value="">-- Select Channel --</option>
+                                        </select>
+                                        <span class="UserNameError" style="color:red;"></span>
+                                    </div>
+                                </div>
+                                <!-- Select User Dropdown -->
+                                <div class="row form-group d-inline-grid mb-2 DBAClass align-c d-none" id="userList">
+                                    <label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+                                        User Name<span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                                        <select id="userDropdown" class="form-control" multiple="multiple">
+                                            <option value="">-- Select User --</option>
+                                        </select>
+                                        <span class="UserNameError" style="color:red;"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+                                    <label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+                                        Upload Music Folder<span class="text-danger">*</span>
+                                    </label>
+
+                                    <!-- Folder Upload Input (hidden) -->
+                                    <input type="file" accept=".mp3,audio/*" name="Music" class="file-upload-default" id="musicFolderInput" style="display:none;">
+
+                                    <!-- Custom File Upload UI -->
+                                    <div class="input-group col-xs-8 col-md-8">
+                                        <input type="text"   class="form-control file-upload-info" placeholder="Upload Music Folder" id="musicFolderName"/>
+                                        <span class="input-group-append">
+                                            <button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="musicUploadButton">Upload</button>
+                                        </span>
+                                    </div>
+                                    <span id="MusicUploadError" style="color:red;display:block;margin-left: 17%;"></span>
+                                </div>
+
+                                <div class="row form-group d-inline-grid mb-2 MailClass align-c">
+                                    <label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold"></label>
+                                    <div class="dropdown col-12 col-lg-6 col-xl-6 mb-lg-0 mb-2">
+                                    </div>
+                                    <div class="dropdown col-12 col-lg-2 col-xl-2 mb-lg-0 mb-2">
+                                        @* <div class="col-2 col-md-3 checkbox-inline" style="margin-left:-2rem !important; margin-right:-1rem !important"> *@
+                                        <button class="form-control btn btn-primary" type="submit" id="submitMusic">Submit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+
+            @* Modal *@
+            <div class="modal fade" id="userStatusModal" tabindex="-1" role="dialog" aria-labelledby="userStatusModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Restore / Inactive User</h5>
+                            <button type="button" class="close" aria-label="Close" id="modalCloseBtn">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <span id="statusError" class="loginError"></span>
+                            <h3 class="modal-title" id="userStatusModalLabel">Are you sure you want to change the status?</h3>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" id="confirmInactiveBtn" style="filter: drop-shadow(7px 5px 3px #392ccd59);">Cancel</button>
+                            <button type="button" class="btn btn-primary ml-2" id="confirmActiveBtn" style=" filter: drop-shadow(7px 5px 3px #f2125e5e);"></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loader" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+
+
+            <div class="col-lg-12 grid-margin stretch-card">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row form-group d-inline-grid mb-2 align-c">
+                            <div class="dropdown col-12 col-lg-3 col-xl-3 ml-auto" style="margin:10px">
+                                <div class="position-relative mx-1">
+                                    <input type="search" id="inpSearch" name="gsearch" class="form-control pr-4" placeholder="Search..." style="padding: 22px 22px; filter: drop-shadow(7px 5px 3px #706e6e63); border: 1px solid #706e6e17 !important;">
+                                    <span id="spnSearch" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+                                        <i class="typcn typcn-zoom"></i>
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="table-responsive" style="height:70vh !important; overflow-y: auto;">
+                            <table class="table table-striped " id="userMusic">
+                                <thead style="position: sticky; top: 0; z-index: 1; background-color: #ffffff;">
+                                    <tr>
+                                        <th>Sr. No</th>
+                                        <th>User Name</th>
+                                        <th>Music </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="userMusic-table-body">
+                                </tbody>
+                            </table>
+                            <!-- This will show if there are no users -->
+                            @*    <div class="no-songs-message text-center" style="padding-top: 10%;"><h3>No user found</h3></div> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/assets/js/pages/GetAllUserOfflineMusic.js"></script>
+<script src="~/assets/js/pages/AddUserOfflineMusic.js"></script>
+@section Scripts {
+  
+}

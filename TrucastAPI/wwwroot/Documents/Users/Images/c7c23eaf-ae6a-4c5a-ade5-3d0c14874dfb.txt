@@ -1,0 +1,24 @@
+A17/10/24
+BAudio 1 Formats
+Cabc12
+E0101 24371-H01501 Show
+D010101 Base-1.mp3 Verizon Wireless
+D010102 Base-2.mp3 Macy's
+E0102 24371-H01502 Show
+D010201 Base-3.mp3 Proctor & Gamble
+D010202 Base-4.mp3 Pfizer Consumer Healthcare
+E0103 24371-H01503 Show
+D010301 Base-5.mp3 Babbel
+D010302 Base-6.mp3 Pfizer Consumer Healthcare
+E0201 24371-H02501 Show
+D020101 Base-7.mp3 Progressive Insurance
+D020102 Base-8.mp3 Castrol
+E0301 24371-H03501 Show
+D030101 Base-9.mp3 Progressive Insurance
+D030102 Base-10.mp3 Babbel
+E0401 24371-H02501 Show
+D040101 1-Base-7.mp3 Progressive Insurance
+D040102 1-Base-8.mp3 Castrol
+E0501 24371-H03501 Show
+D050101 1-Base-9.mp3 Progressive Insurance
+D050102 1-Base-10.mp3 Babbel

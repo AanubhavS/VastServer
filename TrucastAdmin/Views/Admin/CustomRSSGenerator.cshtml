@@ -1,0 +1,213 @@
+﻿
+@{
+    ViewData["Title"] = "CustomRSSGenerator";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .card {
+        background-color: var(--card-color);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+
+    .align-c {
+        align-items: center;
+        border: 1px solid #e5e5e5;
+        padding: 8px 0;
+    }
+
+        .align-c .form-control {
+            height: 30px;
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+            .align-c .form-control.btn-primary {
+                height: 40px;
+                background-color: #f2125E;
+                margin-bottom: 0px;
+                border-radius: 0.1875rem !important;
+                border: 1px solid #f2125E;
+                font-size: 0.875rem;
+                line-height: 1;
+                font-weight: 400;
+            }
+
+    .btn-cus-primary {
+        padding: 0.4rem !important;
+    }
+
+    .textarea-c {
+        align-items: center;
+        border: 1px solid #e5e5e5;
+        padding: 8px 0;
+    }
+
+        .textarea-c .form-control {
+            color: #303132;
+            margin-bottom: 0px;
+            border-radius: 2px;
+            background: #f4f4f4;
+            border: 1px solid #706e6e;
+        }
+
+    #rsstable {
+        width: 100%;
+        table-layout: fixed; /* prevents stretching */
+        word-wrap: break-word;
+    }
+
+        #rsstable th,
+        #rsstable td {
+            word-break: break-word;
+            white-space: normal; /* allows wrapping */
+            text-overflow: ellipsis; /* optional - adds ... for overflow */
+            overflow: hidden;
+            vertical-align: middle;
+        }
+
+        #rsstable img {
+            max-width: 120px; /* adjust image size if needed */
+            height: auto;
+            border-radius: 50%;
+        }
+
+</style>
+<div class="col-lg-12 grid-margin stretch-card">
+    <div class="container-fluid">
+		<div class="dashboard-box mb-5">
+		    <div class="main-heading bg-black">
+		    	<div class="row">
+		    		<div class="col-md-12 d-flex justify-content-center" style="background:#132233 !important">
+                        <h2 class="pt-2 headingtitle" style="background:#132233 !important; color:white; font-size:18px !important ">Custom RSS Generator</h2>
+                    </div>
+		    	</div>
+		    </div>
+            <div class=" row d-flex justify-content-end mt-2">
+                <div class="col-12 col-xl-2 col-lg-2">
+                    <a class="form-control btn btn-light btn-sm" href="/Admin/RSSGenerator" type="button" >Back</a>
+                </div>
+            </div>
+		<div class="box-space">
+            <div class="card mt-2 mb-2">
+           
+                    <h3 class="mb-3">Custom RSS</h3>
+                  
+                        <div class=" row mb-2 align-c">
+                            <label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+                               Image
+                            </label>
+                        <input type="file" accept="image/*" name="img[]" class="file-upload-default" id="AddfileInputImage" style="display:none;">
+
+                            <div class="input-group col-xs-8 col-md-8">
+                            <input type="text" class="form-control file-upload-info shadow" placeholder="Upload image" id="AddImagefileName" disabled>
+                                <span class="input-group-append shadow">
+                                    <button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="AddImageUploadButton">Upload</button>
+                                </span>
+                            </div>
+                        <div class="col-xs-2 col-md-2 input-group">
+                            <img id="AddImage" style="width:70%; height:40%;" src="https://www.shutterstock.com/image-vector/image-icon-trendy-flat-style-600nw-643080895.jpg" />
+                        </div>
+                        </div>
+                    <div class="row mb-2  align-c">
+                        <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Title</label>
+
+                        <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                            <input class="form-control shadow" type="text" placeholder="Enter a title" id="title" name="title" value="">
+                        </div>
+                    </div>
+                    <div class="row mb-2  align-c">
+                        <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Headline</label>
+
+                        <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                            <input class="form-control shadow" type="text" placeholder="Enter a headline" id="Headline" name="Headline" value="">
+                        </div>
+                    </div>
+                    <div class="row mb-3 textarea-c">
+                        <label for="Description" class="col-12 col-lg-2 col-form-label fw-bold">
+                            Description
+                        </label>
+
+                        <div class="col-12 col-lg-8">
+                            <textarea class="form-control "
+                                      id="Description"
+                                      name="Description"
+                                      rows="4"
+                                      placeholder="Enter a description..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row mb-2  align-c">
+                        <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Link</label>
+
+                        <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                            <input class="form-control " type="text" placeholder="https://example.com" id="Link" name="Link" value="">
+                        </div>
+                    </div>
+                    <div class="row mb-2  align-c">
+                        <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Published Date</label>
+
+                        <div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+                            <input class="form-control shadow" type="date"  id="Published" value="">
+                        </div>
+                    </div>
+
+                    <div class=" row d-flex justify-content-end">
+                        <div class="col-12 col-xl-2 col-lg-2 d-flex justify-content-end gap-2">
+                            <a class=" btn btn-light d-none" id="btnCancel">Cancel</a>
+                            <a class=" btn btn-primary d-none" id="btnUpdateSetting">Update</a>
+                        <a class=" btn btn-primary"  id="btnSaveSetting">Submit</a>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card mt-2 mb-2">
+                    <div class=" row mb-2 align-c">
+                       <table id="rsstable" class="table" style="width:100%">
+                          <thead>
+                               <tr>
+                                    <th width="5%">Sr No</th>
+                                    <th width ="10%">Image</th>
+                                   <th width="12%">Title</th>
+                                   <th width="12%">Headline</th>
+                                   <th width="26%">Description</th>
+                                   <th width="15%">Link</th>
+                                   <th width="10%">Published</th>
+                                   <th width="10%">Actions</th>
+                               </tr>
+                           </thead>
+                           <tbody id="rsstablebody">
+                               <tr>
+                                   <td>1</td>
+                                   <td>Image</td>
+                                   <td>Headline</td>
+                                   <td>Description</td>
+                                   <td>Link</td>
+                                   <td>Published</td>
+                                   <td>Actions</td>
+                               </tr>
+                           </tbody>
+                       </table>
+                    </div>
+                </div>
+        </div>
+           
+        </div>
+        </div>
+</div>
+<script src="~/assets/js/pages/customrssgenerator.js"></script>

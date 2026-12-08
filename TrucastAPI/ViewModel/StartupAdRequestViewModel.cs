@@ -1,0 +1,10 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace TrueCastMobileAPI.ViewModel
+{
+    public class StartupAdRequestViewModel
+    {
+        [Required(ErrorMessage = "ID is required")]
+        public int ID { get; set; }
+    }
+}

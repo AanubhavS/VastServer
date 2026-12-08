@@ -1,0 +1,356 @@
+﻿@{
+	ViewData["Title"] = "MarketPlace";
+	Layout = "~/Views/Shared/_LayoutMarket.cshtml";
+}
+
+@section Scripts {
+	<script src="https://cdn.jsdelivr.net/npm/raphael@2.3.0/raphael.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/morris.js/morris.min.js"></script>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/morris.js/morris.css" />
+	<script>
+		// If you need to collect selected options or perform any action
+		document.getElementById('filterDropdown').addEventListener('click', function () {
+			var selectedOptions = [];
+			document.querySelectorAll('.dropdown-item input:checked').forEach(function (checkbox) {
+				selectedOptions.push(checkbox.value);
+			});
+			console.log('Selected options:', selectedOptions);  // You can use this to process the selected values
+		});
+
+		if ($("#morris-bar-chart").length) {
+			Morris.Bar({
+				element: 'morris-bar-chart',
+				barColors: ['#63CF72', '#F36368', '#76C1FA', '#FABA66'],
+				data: [{
+					y: 'Week of 10/12',
+					a: 100,
+					b: 90,
+					c: 40,
+					d: 60
+				},
+				{
+					y: 'Week of 10/19',
+					a: 75,
+					b: 65,
+					c: 49,
+					d: 53
+				},
+				{
+					y: 'Week of 10/26',
+					a: 100,
+					b: 90,
+					c: 88,
+					d: 64
+				}],
+				xkey: 'y',
+				ykeys: ['a', 'b', 'c', 'd'],
+				labels: ['Series A', 'Series B', 'Series C', 'Series D'],
+				resize: true, // Ensure chart resizes responsively
+				xLabelAngle: 45, // Rotate X-axis labels for better legibility
+				xLabelMargin: 10, // Add margin between labels and the bottom of the chart
+				grid: true, // Enable grid for better readability
+				yLabelFormat: function (y) {
+					if (y != 0) { return y + '00'; }
+					else { return y }
+					// Format Y-axis values (optional)
+				},
+				parseTime: false, // Disable parsing time if you are working with strings in the 'y' key
+			});
+
+		}
+		var ctx = document.getElementById('lineChart1').getContext('2d');
+		var myLineChart = new Chart(ctx, {
+			type: 'line',
+			data: {
+				labels: ['13-Nov-24', '14-Nov-24', '15-Nov-24', '16-Nov-24', '17-Nov-24', '18-Nov-24', '19-Nov-24'],
+				datasets: [{
+					label: 'Downloads',  // Dataset label (will appear in the legend)
+					data: [72, 34, 65, 36, 68, 30, 41],
+					fill: false,
+					borderColor: 'rgba(75, 192, 192, 1)',
+					tension: 0
+				}]
+			},
+			options: {
+				responsive: true,
+				devicePixelRatio: 5,  // High DPI support
+				scales: {
+					xAxes: [{
+						scaleLabel: {
+							display: true,
+							labelString: 'Date By Day'  // X-axis label
+						}
+					}],
+					yAxes: [{
+						ticks: {
+							beginAtZero: true
+						},
+						scaleLabel: {
+							display: true,
+							labelString: 'Money(In Thosands)'  // Y-axis label
+						}
+					}]
+				}
+			}
+		});
+
+	</script>
+}
+
+<style>
+	.content-wrapper {
+		max-height: max-content !important;
+		padding: 0 !important;
+		width: 98.5% !important;
+	}
+
+	.grid-margin, .purchase-popup {
+		margin-bottom: 0.875rem !important;
+		margin-top: 0.875rem !important;
+	}
+
+
+	.card .card-title {
+		font-size: 1rem !important;
+		font-weight: 400 !important;
+	}
+
+
+	.fixed-header-table {
+		max-height: calc(100vh - 30px);
+		overflow-y: auto;
+		padding-bottom: 20px;
+	}
+
+	.borderDiv {
+		border: 1px solid #bec9d9;
+		border-radius: 10px;
+	}
+
+	#morris-bar-chart {
+		height: 350px !important; /* Set consistent height for the container */
+		width: 100% !important;
+		padding-right: 30px !important; /* Ensure enough space for rotated X labels */
+	}
+
+		#morris-bar-chart svg {
+			height: 350px !important; /* Match the SVG height to the container */
+			width: 100% !important; /* Ensure the SVG fills the container */
+		}
+
+		#morris-bar-chart .morris-axis-label {
+			position: absolute;
+			top: 20px;
+			left: -40px;
+			font-size: 16px;
+			font-weight: bold;
+			transform: rotate(-90deg); /* Rotate the label */
+			transform-origin: center center;
+			font-family: Arial, sans-serif;
+			color: #333;
+		}
+
+</style>
+
+
+<div class="content-wrapper mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-sm-6  mt-2">
+			<h3 class="mb-0 font-weight-bold">Marketplace Analytics</h3>
+		</div>
+		<div class="col-sm-6 mt-2">
+			<div class="d-flex align-items-center justify-content-md-end">
+				<div class="mb-3 mb-xl-0 pr-1">
+					<div class="dropdown">
+						<button class="btn bg-white btn-sm dropdown-toggle btn-icon-text border mr-2" type="button" id="dropdownMenu3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							<i class="typcn typcn-calendar-outline mr-2"></i>Last 7 days
+						</button>
+						<div class="dropdown-menu" aria-labelledby="dropdownMenuSizeButton3" data-x-placement="top-start">
+							<a class="dropdown-header">Last 14 days</a>
+							<a class="dropdown-item" href="#">Last 30 days</a>
+							<a class="dropdown-item" href="#">This Month</a>
+							<a class="dropdown-item" href="#">Last Month</a>
+							<a class="dropdown-item" href="#">Custom</a>
+							<a class="dropdown-item" href="#">Today</a>
+							<a class="dropdown-item" href="#">Yesterday</a>
+						</div>
+					</div>
+				</div>
+				<div class="pr-1 mb-3 mr-2 mb-xl-0">
+					<button type="button" class="btn btn-sm bg-white btn-icon-text border"><i class="typcn typcn-arrow-forward-outline mr-2"></i>Export</button>
+				</div>
+			</div>
+		</div>
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+
+			<div class="form-group d-flex align-items-center">
+				<label for="filterDropdown" class="pt-2 mx-1">Filter</label>
+				<div class="dropdown">
+					<button class="btn btn-sm bg-white btn-icon-text border dropdown-toggle" type="button" id="filterDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+						Time Frame
+					</button>
+					<div class="dropdown-menu" aria-labelledby="filterDropdown">
+						<div class="dropdown-item">
+							<input type="checkbox" id="Trends" value="Trends">
+							<label for="Trends">Shows</label>
+						</div>
+						<div class="dropdown-item">
+							<input type="checkbox" id="Session" value="Session">
+							<label for="Session">Episodes</label>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="content-wrapper mt-2 mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2">Total Revenue</h2>
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">35K</span></div> <!-- Example Count -->
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2">Total Impressions</h2>
+
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">22</span></div> <!-- Example Count -->
+								</div>
+
+								@* <div class="col-sm-4">
+								<div class="font-weight-bold">Inactive Channels</div>
+								<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+								</div> *@
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-xl-4 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv" style="">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h2 class="card-title mt-2" style="text-transform: none !important;">Average eCPM</h2>
+
+					</div>
+					<div class="row text-center">
+						<div class="col-12">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="text-secondary mt-n3" style="font-size:2.5rem !important; font-weight:700;"><span id="tcCount">8.6</span></div> <!-- Example Count -->
+								</div>
+
+								@* <div class="col-sm-4">
+								<div class="font-weight-bold">Inactive Channels</div>
+								<div class="display-6 text-danger"><span id="tcICount"></span></div> <!-- Example Count -->
+								</div> *@
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="content-wrapper mt-2 mx-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<!-- Publisher List Section -->
+		<div class="col-xl-6 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Publisher List</h4>
+					</div>
+					<!-- Table for Publisher List -->
+					<table class="table table-bordered mt-2 mb-1" style="border-collapse: separate;">
+						<thead class="thead-dark">
+							<tr>
+								<th scope="col" class="text-center">Publisher</th>
+								<th scope="col" class="text-center">eCPM</th>
+								<th scope="col" class="text-center">Total Revenue</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">Publisher 1</td>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">5.25</td>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">$5000</td>
+							</tr>
+							<tr>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">Publisher 2</td>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">7.75</td>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">$7500</td>
+							</tr>
+							<tr>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">Publisher 3</td>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">6.50</td>
+								<td class="text-center" style="background-color: #f2f2f2; padding: 12px;">$6500</td>
+							</tr>
+							<tr>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">Publisher 4</td>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">4.20</td>
+								<td class="text-center" style="background-color: #e0f7fa; padding: 12px;">$4200</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<!-- Revenue Chart Section -->
+		<div class="col-xl-6 d-flex grid-margin stretch-card">
+			<div class="card mx-2 borderDiv">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Revenue Chart</h4>
+					</div>
+					<canvas id="lineChart1"></canvas>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class="content-wrapper mx-2 mt-2">
+	<div class="row" style="margin-left:0.02rem !important;margin-right:0px !important;">
+		<div class="col-lg-12 grid-margin stretch-card">
+			<div class="card">
+				<div class="card-body">
+					<div class="d-flex flex-wrap justify-content-center">
+						<h4 class="card-title mt-2 mb-1 mx-1">Week over Week</h4>
+					</div>
+					<div id="morris-bar-chart"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+

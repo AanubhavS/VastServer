@@ -1,0 +1,540 @@
+﻿@{
+	ViewData["Title"] = "Edit Channel";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+	<script>
+		function validateStreamId(input) {
+			if (input.value < 0) {
+				input.value = 0; // Reset to 0 if a negative number is entered
+			}
+		}
+	</script>
+	<script src="~/assets/js/pages/EditChannel.init.js"></script>
+}
+<style>
+	.loginError {
+		color: red;
+		font-size: 13px;
+	}
+
+	.memb-dir-check .row p {
+		word-break: break-all;
+	}
+
+	.d-flex p {
+		word-break: break-all;
+	}
+
+	.bg-blue {
+		background: #5c8097;
+	}
+
+	.bg-black {
+		background: #132233 !important;
+	}
+
+	.fa-pencil-alt {
+		cursor: pointer;
+	}
+
+	.error {
+		border-color: red;
+	}
+
+	.LocEditClass, .LicEditClass, .EditBillClass, .EditMailClass, .EditDBAClass, .EditDivClass, .EditDiscClass, .companyphone, #fileUpload12, #checkLogo, #cancelLogo, .EditPhoneClass, .EditEmailClass {
+		display: none;
+	}
+
+	.fw-bold {
+		font-weight: bold;
+	}
+
+	.align-c {
+		align-items: center;
+		border: 1px solid #e5e5e5;
+		padding: 8px 0;
+	}
+
+		.align-c .form-control {
+			height: 30px;
+			color: #303132;
+			margin-bottom: 0px;
+			border-radius: 2px;
+			background: #f4f4f4;
+			border: 1px solid #706e6e;
+		}
+
+			.align-c .form-control.btn-primary {
+				height: 40px;
+				background-color: #f2125E;
+				margin-bottom: 0px;
+				border-radius: 0.1875rem !important;
+				border: 1px solid #f2125E;
+				font-size: 0.875rem;
+				line-height: 1;
+				font-weight: 400;
+			}
+
+			.align-c .form-control.btn-danger {
+				height: 40px;
+				background-color: red;
+				margin-bottom: 0px;
+				border-radius: 0.1875rem !important;
+				border: 1px solid red;
+				font-size: 0.875rem;
+				line-height: 1;
+				font-weight: 400;
+				color: white;
+				white-space: nowrap;
+			}
+
+	.main-content {
+		padding: 15px 0;
+	}
+
+	.prev-dir {
+		flex: 0 0 18%;
+	}
+
+	.btn-cus-primary {
+		padding: 0.4rem !important;
+	}
+
+	input[type=number]::-webkit-inner-spin-button,
+	input[type=number]::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	input[type=number] {
+		-moz-appearance: textfield; /* For Firefox */
+	}
+
+	.input-group .input-group-text {
+		background: #1e9f97 !important;
+		padding: 4px 10px !important;
+		font-size: 16px;
+		border: 1px solid;
+	}
+</style>
+<div class="col-lg-12 grid-margin stretch-card">
+	<div class="container-fluid">
+		<div class="dashboard-box">
+			<div class="main-heading bg-black">
+				<div class="row">
+					<div class="col-md-12 d-flex justify-content-center" style="background:#132233 !important">
+						<h2 class="pt-2" style="background:#132233 !important; color:white; font-size:18px !important">Edit Channel</h2>
+
+					</div>
+				</div>
+			</div>
+
+			<div class="box-space">
+
+				<div class="col-12 px-0 pb-6 d-inline-flex justify-content-between">
+					<div class="col-12 col-md-9 col-12 flex-wrap d-flex">
+					</div>
+					<div class="px-0 d-flex contents-middle ml-9 align-items-center">
+					</div>
+				</div>
+
+
+				<div class="col-md-12">
+
+					<form class="row mx-0" method="POST" enctype="multipart/form-data">
+						<div class="col-md-12 pt-2 pb-4 px-3 d-inline-flex justify-content-between memb-dir-check">
+							<input type="hidden" id="iseDeleteAddBanner" value="false">
+							<input type="hidden" id="iseDeleteContest" value="false">
+							<div class="form-group col-12 px-0 d-inline-grid justify-content-between memb-dir-table">
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Upload Logo
+									</label>
+									<input type="file" accept="image/*" name="img[]" class="file-upload-default" id="EditfileInputLogo" style="display:none;">
+
+									<div class="input-group col-xs-6 col-md-6">
+										<input type="text" accept="image/*" class="form-control file-upload-info shadow" placeholder="Upload Logo" id="EditLogofileName" disabled>
+										<span class="input-group-append shadow">
+											<button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="EditLogoUploadButton">Upload</button>
+										</span>
+									</div>
+
+									<div class="col-xs-2 col-md-2 input-group">
+										<img id="EditLogo" accept="image/*" style="width:50%; height:20%;" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" />
+
+									</div>
+									<span id="EditLogoError" style="color:red;display:block;margin-left: 17%;"></span>
+								</div>
+
+
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Upload Banner
+									</label>
+									<input type="file" name="img[]" class="file-upload-default" id="EditfileInputBanner" style="display:none;">
+									<div class="input-group col-xs-6 col-md-6">
+										<input type="text" class="form-control file-upload-info shadow" placeholder="Upload Banner" id="EditBannerfileName" disabled>
+										<span class="input-group-append shadow">
+											<button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="EditBannerUploadButton">Upload</button>
+										</span>
+									</div>
+									<div class="input-group col-xs-2 col-md-2">
+										<img id="EditBanner" style="width:50%; height:20%;" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" />
+
+									</div>
+									<span id="EditBannerError" style="color:red;display:block;margin-left: 17%;"></span>
+								</div>
+
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Upload Player Logo
+									</label>
+									<input type="file" name="img[]" class="file-upload-default" id="EditfileInputPlayer" style="display:none;">
+									<div class="input-group col-xs-6 col-md-6">
+										<input type="text" class="form-control file-upload-info shadow" placeholder="Upload Player Logo" id="EditPlayerfileName" disabled>
+										<span class="input-group-append shadow">
+											<button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="EditPlayerUploadButton">Upload</button>
+										</span>
+									</div>
+									<div class="input-group col-xs-2 col-md-2">
+										<img id="EditPlayer" style="width:50%; height:20%;" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" />
+
+									</div>
+									<span id="EditPlayerError" style="color:red;display:block;margin-left: 17%;"></span>
+								</div>
+
+
+
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Upload Ad Banner
+									</label>
+									<input type="file" name="img[]" class="file-upload-default" id="EditfileInputRightBanner" style="display:none;">
+									<div class="input-group col-xs-6 col-md-6">
+										<input type="text" class="form-control file-upload-info shadow" placeholder="Upload Ad Banner" id="EditRightBannerfileName" disabled>
+										<span class="input-group-append shadow">
+											<button class="file-upload-browse btn btn-primary btn-cus-primary" type="button" id="EditRightBannerUploadButton">Upload</button>
+										</span>
+									</div>
+									<div class="input-group col-xs-2 col-md-2">
+										<img id="EditRightBanner" style="width:50%; height:20%;" src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" />
+
+									</div>
+									<div class="input-group col-xs-2 col-md-2">
+										<button class="btn btn-danger w-100" type="button" id="RemoveBanner">Remove Banner</button>
+									</div>
+
+									<span id="EditRightBannerError" style="color:red;display:block;margin-left: 17%;"></span>
+								</div>
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Ad Link
+									</label>
+									<div class="input-group col-xs-6 col-md-6">
+										<input type="text" class="form-control shadow" placeholder="Ad Link" id="AdLink">
+									</div>
+									<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+										Stream Id
+									</label>
+									<div class="input-group col-12 col-md-2 mb-2">
+										<input type="number" class="form-control shadow" placeholder="Stream Id" id="StreamId" oninput="validateStreamId(this)">
+									</div>
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">
+										Channel Name<span class="text-danger">*</span>
+
+									</label>
+									<div class="dropdown col-12 col-lg-6 col-xl-6 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Channel Name" id="EditChannelName" name="EditChannelName" value="">
+										<span id="EditpNameError" class="d-block mt-3" style="color:red;"></span>
+									</div>
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">
+										Zip Code
+
+									</label>
+									<div class="dropdown col-12 col-md-2 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Zip Code" id="ZipCode" name="ZipCode" value="">
+										<span id="ZipCodeError" style="color:red;"></span>
+									</div>
+
+								</div>
+
+
+
+								<div class="row form-group d-inline-grid mb-2 EmailClass align-c">
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">
+										Description<span class="text-danger"></span>
+									</label>
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<textarea class="form-control shadow" type="text" id="EditDescription" placeholder="Add Channel Description" name="EditDescription" rows="4" cols="30" style="
+                                                  overflow: hidden; height: 80px;"></textarea>
+										<span id="EmailError" style="color:red;"></span>
+									</div>
+								</div>
+								<div class="row form-group d-inline-grid mb-2 PhoneClass align-c">
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">Link</label>
+
+									<div class="dropdown col-12 col-lg-5 col-xl-5 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" id="EditLink" name="EditLink" value="" placeholder="Link">
+										<span id="PhoneError" class="d-block mt-3" style="color:red;"></span>
+									</div>
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">Ping Id</label>
+
+									<div class="dropdown col-12 col-lg-3 col-xl-3 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" id="PingId" name="PingId" value="" placeholder="Link">
+										<span id="PhoneError" style="color:red;"></span>
+									</div>
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">YouTube URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add Youtube URL" id="EditYLink" name="EditYLink" value="">
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Instagram URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add Instagram URL" id="EditILink" name="EditILink" value="">
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Snapchat URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add Snapchat URL" id="EditSLink" name="EditSLink" value="">
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Twitter URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add Twitter URL" id="EditTLink" name="EditTLink" value="">
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Facebook URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add Facebook URL" id="EditFLink" name="EditFLink" value="">
+									</div>
+
+
+								</div>
+
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">TikTok URL</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Add TikTok URL" id="TikTokLink" name="TikTokLink" value="">
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Request Song Email</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" placeholder="Request Song Email" id="RequestSongEmail" name="RequestSongEmail" value="">
+										<span id="RequestSongEmailError" class="text-danger"></span>
+									</div>
+
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									@* <label class="col-12 col-xl-2 col-lg-2 col-form-label fw-bold">Rss Feed</label>
+
+									<div class="dropdown col-12 col-lg-3 col-xl-3 mb-lg-0 mb-2">
+									<input class="form-control shadow" type="text" placeholder="Rss Feed" id="RssLink" name="RssLink" value="">
+									</div> *@
+
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold">Call Letters</label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+										<input class="form-control shadow" type="text" id="callLetters" name="CallLetters" value="" placeholder="Call Letters">
+									</div>
+									<div class="col-12 col-xl-2 col-lg-2 ">
+										<button class="form-control btn btn-primary px-0 py-2 rssgenerator" type="button" style="height:30px;">RSS Settings</button>
+									</div>
+
+								</div>
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<div class="option-content">
+										<!-- Breadcrumb Bar Section -->
+										<div class="row mb-3">
+											<div class="col-12">
+												<h5 class="fw-bold">Contest Section</h5>
+											</div>
+										</div>
+
+										<!-- Upload Contest Row -->
+										<div class="row align-items-center mb-2">
+											<label class="col-8 col-md-2 col-lg-2 col-form-label fw-bold">
+												Upload Contest
+											</label>
+											<input type="file" accept="image/*" name="img[]" class="file-upload-default"
+												   id="ContestfileInputImage" style="display:none;">
+
+											<div class="input-group col-xs-6 col-md-6">
+												<input type="text" accept="image/*" class="form-control file-upload-info shadow"
+													   placeholder="Upload Contest Image" id="ContestfileName" disabled>
+												<span class="input-group-append shadow" style="height: 31px;">
+													<button class="file-upload-browse btn btn-primary btn-cus-primary"
+															type="button" id="ContestUploadButton">
+														Upload
+													</button>
+												</span>
+											</div>
+
+											<div class="col-xs-2 col-md-2 input-group">
+												<img id="ContestImg" accept="image/*" style="width:100px; height:100px;"
+													 src="https://trukastapps.augursapps.com/Documents/Users/Images/avatar-default.jpg" />
+											</div>
+
+											<div class="input-group col-xs-2 col-md-2">
+												<button class="btn btn-danger w-100" type="button" id="RemoveContest">Remove Contest</button>
+											</div>
+
+											<span id="ContestError" style="color:red;display:block;margin-left: 17%;"></span>
+										</div>
+
+										<!-- Email Row -->
+										<div class="row mb-1 align-items-center">
+											<div class="col-md-2">
+												<label class="col-form-label fw-bold m-0">Email:</label>
+											</div>
+											<div class="col-md-8 mt-2">
+												<input type="text" style="height: 35px;" class="form-control p-1 shadow" id="ContestEmail">
+											</div>
+											<span id="ContestEmailError" style="color:red;display:block;margin-left: 17%;"></span>
+										</div>
+
+										<!-- Contest Link Row -->
+										<div class="row mb-1 align-items-center">
+											<div class="col-md-2">
+												<label class="col-form-label fw-bold m-0">Contest Link:</label>
+											</div>
+											<div class="col-md-8 mt-2">
+												<input type="text" style="height: 35px;" class="form-control p-1 shadow" id="ContestLink">
+											</div>
+
+											<span id="ContestLinkError" style="color:red;display:block;margin-left: 17%;"></span>
+										</div>
+									</div>
+								</div>
+								<div class="row form-group d-inline-grid mb-2 DBAClass align-c">
+									<div class="option-content">
+										<!-- Breadcrumb Bar Section -->
+										<h5 class="fw-bold">Player Color Setting</h5>
+										<div class="row mb-1">
+											<div class="col-md-2">
+												<label for="TopBarColor" class="col-form-label fw-bold m-0">Top Bar Color:</label>
+												<input type="color" style="height: 35px;" name="TopBarColor" id="TopBarColor" value="#310525" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="FooterColor" class="col-form-label fw-bold m-0">Footer Color:</label>
+												<input type="color" style="height: 35px;" name="FooterColor" id="FooterColor" value="#27001D" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="BodyColor1" class="col-form-label fw-bold m-0">Body Color 1:</label>
+												<input type="color" style="height: 35px;" name="BodyColor1" id="BodyColor1" value="#E20190" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="BodyColor2" class="col-form-label fw-bold m-0">Body Color 2:</label>
+												<input type="color" style="height: 35px;" name="BodyColor2" id="BodyColor2" value="#0093DA" class="form-control p-1">
+											</div>
+
+											<div class="col-md-2">
+												<label for="ArtistBG" class="col-form-label fw-bold m-0">Artist Color:</label>
+												<input type="color" style="height: 35px;" name="ArtistBG" id="ArtistBG" value="#000000" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="AdBG" class="col-form-label fw-bold m-0">Ad Color:</label>
+												<input type="color" style="height: 35px;" name="AdBG" id="AdBG" value="#000000" class="form-control p-1">
+											</div>
+										</div>
+										<div class="row mb-1">
+											<div class="col-md-2">
+												<label for="ListColor" class="col-form-label fw-bold m-0">Song List Color:</label>
+												<input type="color" style="height: 35px;" name="ListColor" id="ListColor" value="#414da1" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="AlbumFontColor" class="col-form-label fw-bold m-0">Album Font Color:</label>
+												<input type="color" style="height: 35px;" name="AlbumFontColor" id="AlbumFontColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="ArtistFontColor" class="col-form-label fw-bold m-0">Artist Font Color:</label>
+												<input type="color" style="height: 35px;" name="ArtistFontColor" id="ArtistFontColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+											<div class="col-md-3">
+												<label for="ListHeadingColor" class="col-form-label fw-bold m-0">Song List Heading Font Color:</label>
+												<input type="color" style="height: 35px;" name="ListHeadingColor" id="ListHeadingColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+											<div class="col-md-2">
+												<label for="TopBarIconColor" class="col-form-label fw-bold m-0">TopBar Icon Color:</label>
+												<input type="color" style="height: 35px;" name="TopBarIconColor" id="TopBarIconColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+										</div>
+										<div class="row mb-2">
+											<div class="col-md-3">
+												<label for="PlayerBackColor" class="col-form-label fw-bold m-0">Player Background Color:</label>
+												<input type="color" style="height: 35px;" name="PlayerBackColor" id="PlayerBackColor" value="#191b22" class="form-control p-1">
+											</div>
+											<div class="col-md-3">
+												<label for="PlayerAlbumColor" class="col-form-label fw-bold m-0">Player Album Color:</label>
+												<input type="color" style="height: 35px;" name="PlayerAlbumColor" id="PlayerAlbumColor" value="#3BAEFA" class="form-control p-1">
+
+											</div>
+											<div class="col-md-3">
+												<label for="PlayerArtistColor" class="col-form-label fw-bold m-0">Player Artist Color:</label>
+												<input type="color" style="height: 35px;" name="PlayerArtistColor" id="PlayerArtistColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+											<div class="col-md-3">
+												<label for="PlayerArtistColor" class="col-form-label fw-bold m-0">App Background Color:</label>
+												<input type="color" style="height: 35px;" name="AppBackgroundColor" id="AppBackgroundColor" value="#FFFFFF" class="form-control p-1">
+											</div>
+
+										</div>
+
+
+									</div>
+								</div>
+								<div class="row form-group d-inline-grid mb-2 MailClass align-c">
+									<label class="col-12 col-md-2  col-lg-2 col-form-label fw-bold"></label>
+
+									<div class="dropdown col-12 col-lg-8 col-xl-8 mb-lg-0 mb-2">
+									</div>
+									<div class="dropdown col-12 col-lg-2 col-xl-2 mb-lg-0 mb-2">
+										@* <div class="col-2 col-md-3 checkbox-inline" style="margin-left:-2rem !important; margin-right:-1rem !important"> *@
+										<button class="form-control btn btn-primary shadow" type="button" id="btnUpdateChannel" style="filter: drop-shadow(7px 5px 3px #f2125e96);">Update</button>
+									</div>
+								</div>
+
+							</div>
+
+						</div>
+
+
+						<input name="__RequestVerificationToken" type="hidden" value="CfDJ8H0ueq3W_FJHrBemj5_0tCwexnIBKWpCDC93jcP7kXlya1sc-jxmnBQTzbPq_3ZpL6GYENvkkMJl0b7Kd_p_sX-XkoJOUM3vOLa1nun5sl6dXNLy4Op3wDRkqTCPLqKvwWW29hItdvm2sRJAsm3n6Vc">
+					</form>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
